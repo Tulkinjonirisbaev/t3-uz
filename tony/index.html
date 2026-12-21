@@ -45,6 +45,7 @@ p{margin:0}
 .logo{font-family:var(--disp);font-weight:700;font-size:clamp(14px,1.4vw,17px);display:flex;align-items:center;gap:10px;white-space:nowrap}
 .logo svg{width:30px;height:30px}
 .logo svg.tim{width:40px;height:25px;flex:none}
+.nav .logo,.nav .lang{flex:none}
 .links{display:flex;gap:clamp(14px,1.6vw,26px);margin-left:auto;font-weight:600;font-size:15px;white-space:nowrap}
 .links a{color:var(--mute);transition:color .2s;white-space:nowrap}
 .links a:hover{color:var(--ink)}
@@ -99,6 +100,13 @@ p{margin:0}
 @media(max-width:720px){.aur b{filter:blur(48px)}}
 @media(prefers-reduced-motion:reduce){.aur b{animation:none}}
 
+.t3b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;flex:none;transition:color .2s,border-color .2s}
+.t3b svg{width:16px;height:16px;flex:none;transition:transform .25s}
+.t3b:hover{color:var(--ink);border-color:var(--ac)}.t3b:hover svg{transform:translateX(-3px)}
+@media(max-width:560px){.t3b{width:40px;padding:0;justify-content:center}.t3b span{display:none}}
+@media(max-width:400px){.logo svg{display:none}}
+@media(min-width:1181px){.t3b{width:40px;padding:0;justify-content:center}.t3b span{display:none}}
+@media(max-width:370px){.logo{font-size:10.5px}}
 /* hero */
 .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding-top:96px;padding-bottom:48px;overflow:hidden}
 #flow{position:absolute;inset:0;width:100%;height:100%;opacity:.9}
@@ -368,6 +376,7 @@ footer .logo{color:var(--ink)}
 
 <header class="nav" id="nav">
  <div class="wrap">
+  <a class="t3b" href="../index.html" aria-label="t-3.uz" title="t-3.uz"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg><span>t-3.uz</span></a>
   <a class="logo" href="#top" aria-label="Tony Viking">
    <svg class="tim" viewBox="385 270 748 458" aria-hidden="true"><path d="M487 276H930L847 362Q833 378 813 378H758Q716 378 716 420V650Q705 665 690 676L622 724V378H390Z" fill="var(--ink)"/><path d="M902 400H950V625Q950 650 930 668Q912 684 885 698L840 723V465Q840 430 865 412Q880 400 902 400Z" fill="var(--ink)"/><path d="M985 276H1127L1112 312Q1095 340 1070 364Q1052 378 1028 378H861L947 292Q965 276 985 276Z" fill="#4f46e5"/></svg>
    <span data-t="logo">Тулкин Ирисбаев (Tony)</span>
