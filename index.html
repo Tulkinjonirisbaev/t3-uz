@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-3</title>
-<meta name="claude:search" content="Start page of a shared domain for three partners. Visitors pick one of three tall person cards; the chosen card grows to fill the screen and opens that person's own page. Dark premium design with an orange accent, soft motion, light theme and a RU, UZ and EN language switch. Also known as a team hub, link hub or partner landing page.">
+<meta name="claude:search" content="Start page of a shared domain for three partners. Visitors pick one of three tall person cards; the chosen card grows to fill the screen and opens that person's own page. The backdrop blends the three partners' styles (orange and indigo aurora, dot grid with green aurora, blueprint grid) and fades into one partner's style when their card is hovered or tapped. Dark premium design with an orange accent, soft motion, light theme and a RU, UZ and EN language switch. Also known as a team hub, link hub or partner landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -19,13 +19,62 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px);width:100%}
 
-/* glow backdrop */
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.glow i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;background:radial-gradient(circle,rgba(234,88,12,.16),transparent 62%);filter:blur(10px);animation:drift 22s ease-in-out infinite alternate}
-.glow i:nth-child(1){left:-18vmax;top:-22vmax}
-.glow i:nth-child(2){right:-24vmax;bottom:-30vmax;animation-duration:28s;animation-delay:-8s;opacity:.7}
-:root[data-skin=light] .glow i{background:radial-gradient(circle,rgba(234,88,12,.10),transparent 62%)}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.08)}}
+/* backdrop: one shared scene + one layer per partner, crossfaded on hover */
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:var(--bg)}
+.bg>div{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+body[data-bg=all] .l-all,body[data-bg=tony] .l-tony,body[data-bg=tahir] .l-tahir,body[data-bg=temur] .l-temur{opacity:1}
+.bg i{position:absolute;display:block;border-radius:50%;filter:blur(70px);mix-blend-mode:screen;will-change:transform}
+.bg>div::after{content:"";position:absolute;inset:0}
+/* shared: a little of each partner */
+.l-all{background:var(--bg)}
+.l-all .grd{position:absolute;inset:0;background:linear-gradient(rgba(169,198,247,.05) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(169,198,247,.05) 1px,transparent 1px) 0 0/120px 120px;-webkit-mask:radial-gradient(70% 60% at 85% 85%,#000,transparent);mask:radial-gradient(70% 60% at 85% 85%,#000,transparent)}
+.l-all .dts{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px);background-size:24px 24px;-webkit-mask:radial-gradient(60% 55% at 10% 90%,#000,transparent);mask:radial-gradient(60% 55% at 10% 90%,#000,transparent)}
+.l-all i:nth-of-type(1){left:-16%;top:-24%;width:62vw;height:46vh;background:linear-gradient(105deg,transparent,rgba(234,88,12,.55) 42%,rgba(79,70,229,.45) 70%,transparent);animation:w1 30s ease-in-out infinite alternate}
+.l-all i:nth-of-type(2){left:-10%;bottom:-20%;width:56vw;height:40vh;background:linear-gradient(80deg,transparent,rgba(61,224,168,.35) 40%,rgba(198,242,78,.28) 64%,transparent);animation:w2 36s ease-in-out infinite alternate}
+.l-all i:nth-of-type(3){right:-18%;bottom:-16%;width:60vw;height:44vh;background:linear-gradient(95deg,transparent,rgba(21,72,154,.75) 40%,rgba(15,61,134,.6) 66%,transparent);animation:w3 26s ease-in-out infinite alternate}
+.l-all::after{background:radial-gradient(80% 70% at 50% 45%,rgba(12,13,15,.55),transparent 75%)}
+/* Tony: indigo + tangerine aurora */
+.l-tony{background:#0c0d0f}
+.l-tony i:nth-of-type(1){left:-14%;top:-22%;width:74vw;height:50vh;background:linear-gradient(105deg,transparent,rgba(234,88,12,.85) 40%,rgba(253,186,140,.55) 62%,transparent);animation:w1 28s ease-in-out infinite alternate}
+.l-tony i:nth-of-type(2){right:-18%;top:-12%;width:68vw;height:44vh;background:linear-gradient(80deg,transparent,rgba(79,70,229,.85) 42%,rgba(139,92,246,.6) 66%,transparent);animation:w2 34s ease-in-out infinite alternate}
+.l-tony i:nth-of-type(3){left:16%;top:12%;width:60vw;height:30vh;background:linear-gradient(95deg,transparent,rgba(79,70,229,.45) 30%,rgba(234,88,12,.6) 58%,transparent);animation:w3 23s ease-in-out infinite alternate}
+.l-tony::after{background:linear-gradient(180deg,rgba(12,13,15,.1),rgba(12,13,15,.5) 55%,rgba(12,13,15,.9))}
+/* Tahir: dot grid + green, lime, sky and violet aurora */
+.l-tahir{background:#0b0c0e}
+.l-tahir .dts{position:absolute;inset:0;z-index:1;background-image:radial-gradient(rgba(255,255,255,.17) 1px,transparent 1.5px);background-size:24px 24px;background-position:-12px -12px}
+.l-tahir i:nth-of-type(1){left:-12%;top:-20%;width:72vw;height:48vh;background:linear-gradient(100deg,transparent,rgba(61,224,168,.85) 38%,rgba(198,242,78,.7) 60%,transparent);animation:w1 26s ease-in-out infinite alternate}
+.l-tahir i:nth-of-type(2){right:-16%;top:-10%;width:66vw;height:42vh;background:linear-gradient(80deg,transparent,rgba(91,200,255,.8) 40%,rgba(142,123,255,.7) 64%,transparent);animation:w2 33s ease-in-out infinite alternate}
+.l-tahir i:nth-of-type(3){left:18%;top:14%;width:62vw;height:30vh;background:linear-gradient(95deg,transparent,rgba(198,242,78,.5) 30%,rgba(61,224,168,.6) 55%,transparent);animation:w3 22s ease-in-out infinite alternate}
+.l-tahir::after{background:linear-gradient(180deg,rgba(11,12,14,0),rgba(11,12,14,.5) 55%,rgba(11,12,14,.92))}
+/* Temur: cyanotype blueprint */
+.l-temur{background:radial-gradient(120% 90% at 50% 40%,#0f3d86,#0b3172)}
+.l-temur .grd{position:absolute;inset:0;background:linear-gradient(rgba(190,214,255,.1) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(190,214,255,.1) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(190,214,255,.045) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(190,214,255,.045) 1px,transparent 1px) 0 0/24px 24px}
+.l-temur svg{position:absolute;inset:0;width:100%;height:100%}
+.l-temur svg *{fill:none;stroke:rgba(203,220,251,.28);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.l-temur svg .a{stroke:rgba(255,127,54,.7)}
+.l-temur svg .d{stroke-dasharray:6 6}
+.l-temur svg .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s ease .3s}
+body[data-bg=temur] .l-temur svg .dr{stroke-dashoffset:0}
+@keyframes w1{0%{transform:translate(-5%,0) rotate(-7deg) scaleY(.8)}100%{transform:translate(9%,7%) rotate(5deg) scaleY(1.12)}}
+@keyframes w2{0%{transform:translate(7%,3%) rotate(9deg) scaleY(1.08)}100%{transform:translate(-11%,-3%) rotate(-6deg) scaleY(.78)}}
+@keyframes w3{0%{transform:translate(-7%,-5%) rotate(-4deg) scaleY(.72)}100%{transform:translate(8%,9%) rotate(6deg) scaleY(1.18)}}
+/* light theme: same ideas on white paper */
+:root[data-skin=light] .l-tony,:root[data-skin=light] .l-tahir{background:#fff}
+:root[data-skin=light] .bg i{mix-blend-mode:multiply;filter:blur(80px);opacity:.5}
+:root[data-skin=light] .l-tony::after,:root[data-skin=light] .l-tahir::after{background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.45) 50%,rgba(255,255,255,.88))}
+:root[data-skin=light] .l-all::after{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.6),transparent 75%)}
+:root[data-skin=light] .l-tahir .dts,:root[data-skin=light] .l-all .dts{background-image:radial-gradient(rgba(17,24,39,.16) 1px,transparent 1.5px)}
+:root[data-skin=light] .l-all .grd{background:linear-gradient(rgba(38,86,165,.08) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(38,86,165,.08) 1px,transparent 1px) 0 0/120px 120px}
+:root[data-skin=light] .l-temur{background:#f7f9fb}
+:root[data-skin=light] .l-temur .grd{background:linear-gradient(rgba(38,86,165,.08) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(38,86,165,.08) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(38,86,165,.035) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(38,86,165,.035) 1px,transparent 1px) 0 0/24px 24px}
+:root[data-skin=light] .l-temur svg *{stroke:rgba(59,105,179,.35)}
+:root[data-skin=light] .l-temur svg .a{stroke:rgba(234,88,12,.7)}
+/* on the blueprint the muted text needs to be lighter */
+body[data-bg=temur] h1 span{color:#cbdcfb}
+:root[data-skin=light] body[data-bg=temur] h1 span{color:#3f5880}
+@media(max-width:720px){.bg i{filter:blur(46px)}}
+.card.on{border-color:var(--ac);transform:translateY(-4px)}
+.card.on .go{background:var(--ac);transform:rotate(-45deg)}
 
 /* nav */
 .nav{position:relative;z-index:5}
@@ -109,8 +158,13 @@ footer{position:relative;z-index:1;color:var(--mute);font-size:13px;padding-bloc
 }
 </style>
 </head>
-<body>
-<div class="glow" aria-hidden="true"><i></i><i></i></div>
+<body data-bg="all">
+<div class="bg" aria-hidden="true">
+ <div class="l-all"><span class="grd"></span><span class="dts"></span><i></i><i></i><i></i></div>
+ <div class="l-tony"><i></i><i></i><i></i></div>
+ <div class="l-tahir"><i></i><i></i><i></i><span class="dts"></span></div>
+ <div class="l-temur"><span class="grd"></span><svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><path class="d" d="M0 760H1600M1240 0V1000"/><circle class="dr" pathLength="1" cx="1240" cy="760" r="170"/><path class="dr" pathLength="1" d="M120 880H620M120 868V892M620 868V892"/><path class="dr a" pathLength="1" d="M1060 140H1500V420H1060Z"/><path class="dr" pathLength="1" d="M1060 140L1500 420M1500 140L1060 420"/><path class="a" d="M1225 760h30M1240 745v30"/></svg></div>
+</div>
 
 <header class="nav">
  <div class="wrap">
@@ -129,7 +183,7 @@ footer{position:relative;z-index:1;color:var(--mute);font-size:13px;padding-bloc
 
 <main>
  <div class="wrap">
-  <h1 id="title">Три партнёра. <span>Выберите, к кому вы.</span></h1>
+  <h1 id="title">Три направления.<br><span>Выберите партнёра.</span></h1>
   <div class="grid" id="grid"></div>
  </div>
 </main>
@@ -139,18 +193,18 @@ footer{position:relative;z-index:1;color:var(--mute);font-size:13px;padding-bloc
 <script>
 {
 const T={
- ru:{h:'Три партнёра. <span>Выберите, к кому вы.</span>',open:'Открыть сайт',back:'Назад',soon:'Скоро',loading:'Открываю сайт',linkSoon:'Ссылка скоро',
-  tony:{n:'Tony',r:'Стратегия, цифровая трансформация, ИИ',d:'Проектный офис, аудит бизнес-модели, маркетинговая стратегия, внедрение ИИ.'},
+ ru:{h:'Три направления.<br><span>Выберите партнёра.</span>',open:'Открыть сайт',back:'Назад',soon:'Скоро',loading:'Открываю сайт',linkSoon:'Ссылка скоро',
+  tony:{n:'Тулкин Ирисбаев',r:'Стратегия, цифровая трансформация, ИИ',d:'Проектный офис, аудит бизнес-модели, маркетинговая стратегия, внедрение ИИ.'},
   tahir:{n:'Тахир Ирисбаев',r:'Технический инженер, ИИ-интегратор',d:'Личный сайт Тахира откроется в новой вкладке.'},
-  temur:{n:'Темур Сафарбаев',r:'Архитектор производства',d:'Расчёт, процессы, сроки и стоимость.'}},
- uz:{h:'Uch hamkor. <span>Kimga murojaat qilasiz?</span>',open:'Saytni ochish',back:'Orqaga',soon:'Tez orada',loading:'Sayt ochilmoqda',linkSoon:'Havola tez orada',
-  tony:{n:'Tony',r:'Strategiya, raqamli transformatsiya, SI',d:'Loyiha ofisi, biznes-model auditi, marketing strategiyasi, SI joriy etish.'},
+  temur:{n:'Темур Сафарбаев',r:'Операционный менеджмент, архитектура производства',d:'Расчёт, процессы, сроки и стоимость.'}},
+ uz:{h:'Uch yoʻnalish.<br><span>Hamkorni tanlang.</span>',open:'Saytni ochish',back:'Orqaga',soon:'Tez orada',loading:'Sayt ochilmoqda',linkSoon:'Havola tez orada',
+  tony:{n:'Tulkin Irisbaev',r:'Strategiya, raqamli transformatsiya, SI',d:'Loyiha ofisi, biznes-model auditi, marketing strategiyasi, SI joriy etish.'},
   tahir:{n:'Tahir Irisbaev',r:'Texnik muhandis, SI integratori',d:'Tahirning shaxsiy sayti yangi oynada ochiladi.'},
-  temur:{n:'Temur Safarbayev',r:'Ishlab chiqarish arxitektori',d:'Hisob, jarayonlar, muddat va narx.'}},
- en:{h:'Three partners. <span>Who are you here for?</span>',open:'Open site',back:'Back',soon:'Soon',loading:'Opening site',linkSoon:'Link coming soon',
-  tony:{n:'Tony',r:'Strategy, digital transformation, AI',d:'Project office, business model audit, marketing strategy, AI adoption.'},
+  temur:{n:'Temur Safarbayev',r:'Operatsion menejment, ishlab chiqarish arxitekturasi',d:'Hisob, jarayonlar, muddat va narx.'}},
+ en:{h:'Three directions.<br><span>Choose a partner.</span>',open:'Open site',back:'Back',soon:'Soon',loading:'Opening site',linkSoon:'Link coming soon',
+  tony:{n:'Tulkin Irisbaev',r:'Strategy, digital transformation, AI',d:'Project office, business model audit, marketing strategy, AI adoption.'},
   tahir:{n:'Tahir Irisbaev',r:'Technical engineer, AI integrator',d:'Tahir’s personal site opens in a new tab.'},
-  temur:{n:'Temur Safarbaev',r:'Production architect',d:'Calculation, processes, deadlines and cost.'}}
+  temur:{n:'Temur Safarbaev',r:'Operations management, production architecture',d:'Calculation, processes, deadlines and cost.'}}
 };
 /* url: Tony = own page in this build (on the domain: t-3.uz/tony). Tahir: put his site URL here. Temur: own page in temur/. */
 const P=[
@@ -168,7 +222,7 @@ function render(){
  const t=T[L];
  document.documentElement.lang=L;
  document.getElementById('title').innerHTML=t.h;
- grid.innerHTML=P.map(p=>`<button class="card${p.img?' img':''}" type="button" data-id="${p.id}">${media(p)}<span class="go">${arrow}</span><div>${p.mode==='soon'?`<span class="pill">${t.soon}</span>`:''}<b>${t[p.id].n}</b><small>${t[p.id].r}</small></div></button>`).join('');
+ grid.innerHTML=P.map(p=>`<button class="card${p.img?' img':''}" type="button" data-id="${p.id}">${media(p)}<span class="go">${arrow}</span><div>${p.mode==='soon'?`<span class="pill">${t.soon}</span>`:''}<b>${t[p.id].n.replace(" ","<br>")}</b><small>${t[p.id].r}</small></div></button>`).join('');
  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
 }
 render();
@@ -208,10 +262,19 @@ function close(){
  Object.assign(s.style,{top:r.top+'px',left:r.left+'px',width:r.width+'px',height:r.height+'px'});
  s.style.opacity='0';s.style.transition+=',opacity .4s .35s';
  setTimeout(()=>s.remove(),760);
- sheet=null;from.focus();
+ sheet=null;from.focus();if(!touch.matches)pick(null);
  history.replaceState(null,'',location.pathname+location.search);
 }
-grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+/* backdrop follows the card under the pointer; on touch screens the first tap picks a card, the second opens it */
+const B=document.body,touch=matchMedia('(hover: none)');
+const pick=id=>{B.dataset.bg=id||'all';grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('on',touch.matches&&c.dataset.id===id))};
+grid.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const c=e.target.closest('.card');if(c)pick(c.dataset.id)});
+grid.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!sheet)pick(null)});
+grid.addEventListener('focusin',e=>{const c=e.target.closest('.card');if(c)pick(c.dataset.id)});
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c)return;
+ if(touch.matches&&!c.classList.contains('on')){pick(c.dataset.id);return}
+ pick(c.dataset.id);open(c.dataset.id)});
+document.addEventListener('click',e=>{if(touch.matches&&!sheet&&!e.target.closest('.card'))pick(null)});
 addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const fromHash=()=>{const h=location.hash.slice(1);if(P.some(p=>p.id===h&&p.mode!=='go'))setTimeout(()=>open(h),700)};
 fromHash();
