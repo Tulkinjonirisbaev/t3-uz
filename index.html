@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-3</title>
 <meta name="claude:search" content="Start page of a shared domain for three partners. Visitors pick one of three tall person cards; the chosen card grows to fill the screen and opens that person's own page. The backdrop blends the three partners' styles (orange and indigo aurora, dot grid with green aurora, blueprint grid) and fades into one partner's style when their card is hovered or tapped. Dark premium design with an orange accent, soft motion, light theme and a RU, UZ and EN language switch. Also known as a team hub, link hub or partner landing page.">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -81,6 +85,7 @@ body[data-bg=temur] h1 span{color:#cbdcfb}
 .nav .wrap{display:flex;align-items:center;gap:12px;height:76px}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:17px;margin-right:auto}
 .logo svg{width:30px;height:30px}
+.logo svg.mark{width:50px;height:23px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
 .lang button{background:none;border:0;min-width:40px;height:36px;border-radius:999px;font-size:13px;font-weight:700;color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
 .lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -169,7 +174,7 @@ footer{position:relative;z-index:1;color:var(--mute);font-size:13px;padding-bloc
 <header class="nav">
  <div class="wrap">
   <a class="logo" href="#" aria-label="T-3">
-   <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="#ea580c"/><path d="M9 11h14M16 11v12" stroke="#140804" stroke-width="2.8" stroke-linecap="round"/><circle cx="23" cy="22" r="2" fill="#140804"/></svg>
+   <svg class="mark" viewBox="330 285 862 395" aria-hidden="true"><path fill="currentColor" d="M338 383L400 316C415 300 433 292 452 292H852L775 367C764 377 752 383 737 383H651V553C651 568 646 580 636 590L545 672V383Z"/><path fill="#6366F1" d="M802 383L900 292H1105C1150 292 1182 322 1182 355C1182 364 1180 372 1176 381H1120C1100 381 1088 384 1080 389Z"/><path fill="currentColor" d="M1176 381C1165 410 1135 437 1098 451C1158 458 1185 495 1185 535C1185 600 1120 656 1030 656H675L760 570H1025C1050 570 1068 555 1068 537C1068 520 1055 510 1040 510H803L875 431H1015C1030 431 1040 427 1047 421L1076 395C1085 387 1100 381 1120 381Z"/></svg>
    t-3.uz
   </a>
   <div class="lang" role="group" aria-label="Language">
