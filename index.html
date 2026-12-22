@@ -141,21 +141,21 @@ footer{position:relative;z-index:1;color:var(--mute);font-size:13px;padding-bloc
 const T={
  ru:{h:'Три партнёра. <span>Выберите, к кому вы.</span>',open:'Открыть сайт',back:'Назад',soon:'Скоро',loading:'Открываю сайт',linkSoon:'Ссылка скоро',
   tony:{n:'Tony',r:'Стратегия, цифровая трансформация, ИИ',d:'Проектный офис, аудит бизнес-модели, маркетинговая стратегия, внедрение ИИ.'},
-  tahir:{n:'Тахир',r:'Роль уточняется',d:'Личный сайт Тахира откроется в новой вкладке.'},
+  tahir:{n:'Тахир Ирисбаев',r:'Роль уточняется',d:'Личный сайт Тахира откроется в новой вкладке.'},
   temur:{n:'Темур',r:'Роль уточняется',d:'Сайт в работе. Скоро здесь появится персональная страница.'}},
  uz:{h:'Uch hamkor. <span>Kimga murojaat qilasiz?</span>',open:'Saytni ochish',back:'Orqaga',soon:'Tez orada',loading:'Sayt ochilmoqda',linkSoon:'Havola tez orada',
   tony:{n:'Tony',r:'Strategiya, raqamli transformatsiya, SI',d:'Loyiha ofisi, biznes-model auditi, marketing strategiyasi, SI joriy etish.'},
-  tahir:{n:'Tohir',r:'Roli aniqlanmoqda',d:'Tohirning shaxsiy sayti yangi oynada ochiladi.'},
+  tahir:{n:'Tahir Irisbaev',r:'Roli aniqlanmoqda',d:'Tahirning shaxsiy sayti yangi oynada ochiladi.'},
   temur:{n:'Temur',r:'Roli aniqlanmoqda',d:'Sayt tayyorlanmoqda. Tez orada shu yerda shaxsiy sahifa paydo boʻladi.'}},
  en:{h:'Three partners. <span>Who are you here for?</span>',open:'Open site',back:'Back',soon:'Soon',loading:'Opening site',linkSoon:'Link coming soon',
   tony:{n:'Tony',r:'Strategy, digital transformation, AI',d:'Project office, business model audit, marketing strategy, AI adoption.'},
-  tahir:{n:'Tahir',r:'Role to be confirmed',d:'Tahir’s personal site opens in a new tab.'},
+  tahir:{n:'Tahir Irisbaev',r:'Role to be confirmed',d:'Tahir’s personal site opens in a new tab.'},
   temur:{n:'Temur',r:'Role to be confirmed',d:'Site in progress. A personal page is coming here soon.'}}
 };
 /* url: Tony = own page in this build (on the domain: t-3.uz/tony). Tahir: put his site URL here. Temur: null until ready. */
 const P=[
  {id:'tony',img:'tony/img/portrait-tee.jpg',url:'tony/index.html',mode:'go'},
- {id:'tahir',img:null,url:'https://takhatheviking.github.io/',mode:'ext'},
+ {id:'tahir',img:'img/tahir.jpg',pos:'60% 28%',url:'https://takhatheviking.github.io/',mode:'ext'},
  {id:'temur',img:null,url:null,mode:'soon'}
 ];
 const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
@@ -163,7 +163,7 @@ const cross='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-w
 let L='ru';
 try{const s=localStorage.getItem('tv-lang');if(T[s])L=s}catch(e){}
 const grid=document.getElementById('grid');
-const media=p=>p.img?`<span class="ph"><img src="${p.img}" alt=""></span>`:`<span class="mono" aria-hidden="true">${T[L][p.id].n[0]}</span>`;
+const media=p=>p.img?`<span class="ph"><img src="${p.img}" alt=""${p.pos?` style="object-position:${p.pos}"`:''}></span>`:`<span class="mono" aria-hidden="true">${T[L][p.id].n[0]}</span>`;
 function render(){
  const t=T[L];
  document.documentElement.lang=L;
@@ -192,7 +192,7 @@ function open(id){
  if(p.mode==='go')act=`<div class="load"><i></i>${t.loading}</div>`;
  else if(p.mode==='ext')act=`<div class="bar">${p.url?`<a class="btn pri" href="${p.url}" target="_blank" rel="noopener">${t.open}${arrow}</a>`:`<span class="btn pri" aria-disabled="true">${t.linkSoon}</span>`}<button class="btn" type="button" data-close>${t.back}</button></div>`;
  else act=`<div class="bar"><button class="btn" type="button" data-close>${t.back}</button></div>`;
- sheet.innerHTML=`${p.img?`<span class="ph"><img src="${p.img}" alt=""></span>`:''}${p.mode!=='go'?`<button class="x" type="button" aria-label="${t.back}" data-close>${cross}</button>`:''}<div class="in"><h2>${t[id].n}</h2><p>${p.mode==='go'?t[id].r:t[id].d}</p>${act}</div>`;
+ sheet.innerHTML=`${p.img?`<span class="ph"><img src="${p.img}" alt=""${p.pos?` style="object-position:${p.pos}"`:''}></span>`:''}${p.mode!=='go'?`<button class="x" type="button" aria-label="${t.back}" data-close>${cross}</button>`:''}<div class="in"><h2>${t[id].n}</h2><p>${p.mode==='go'?t[id].r:t[id].d}</p>${act}</div>`;
  document.body.appendChild(sheet);
  sheet.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',close));
  requestAnimationFrame(()=>requestAnimationFrame(()=>sheet.classList.add('full')));
