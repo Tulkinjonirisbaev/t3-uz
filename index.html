@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>T-3</title>
-<meta name="claude:search" content="Start page of a shared domain for three partners. Visitors pick one of three tall person cards; the chosen card grows to fill the screen and opens that person's own page or a coming-soon panel. Dark premium design with an orange accent, soft motion, light theme and a RU, UZ and EN language switch. Also known as a team hub, link hub or partner landing page.">
+<meta name="claude:search" content="Start page of a shared domain for three partners. Visitors pick one of three tall person cards; the chosen card grows to fill the screen and opens that person's own page. Dark premium design with an orange accent, soft motion, light theme and a RU, UZ and EN language switch. Also known as a team hub, link hub or partner landing page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -142,21 +142,21 @@ const T={
  ru:{h:'Три партнёра. <span>Выберите, к кому вы.</span>',open:'Открыть сайт',back:'Назад',soon:'Скоро',loading:'Открываю сайт',linkSoon:'Ссылка скоро',
   tony:{n:'Tony',r:'Стратегия, цифровая трансформация, ИИ',d:'Проектный офис, аудит бизнес-модели, маркетинговая стратегия, внедрение ИИ.'},
   tahir:{n:'Тахир Ирисбаев',r:'Роль уточняется',d:'Личный сайт Тахира откроется в новой вкладке.'},
-  temur:{n:'Темур',r:'Роль уточняется',d:'Сайт в работе. Скоро здесь появится персональная страница.'}},
+  temur:{n:'Темур Сафарбаев',r:'Архитектор производства',d:'Расчёт, процессы, сроки и стоимость.'}},
  uz:{h:'Uch hamkor. <span>Kimga murojaat qilasiz?</span>',open:'Saytni ochish',back:'Orqaga',soon:'Tez orada',loading:'Sayt ochilmoqda',linkSoon:'Havola tez orada',
   tony:{n:'Tony',r:'Strategiya, raqamli transformatsiya, SI',d:'Loyiha ofisi, biznes-model auditi, marketing strategiyasi, SI joriy etish.'},
   tahir:{n:'Tahir Irisbaev',r:'Roli aniqlanmoqda',d:'Tahirning shaxsiy sayti yangi oynada ochiladi.'},
-  temur:{n:'Temur',r:'Roli aniqlanmoqda',d:'Sayt tayyorlanmoqda. Tez orada shu yerda shaxsiy sahifa paydo boʻladi.'}},
+  temur:{n:'Temur Safarbayev',r:'Ishlab chiqarish arxitektori',d:'Hisob, jarayonlar, muddat va narx.'}},
  en:{h:'Three partners. <span>Who are you here for?</span>',open:'Open site',back:'Back',soon:'Soon',loading:'Opening site',linkSoon:'Link coming soon',
   tony:{n:'Tony',r:'Strategy, digital transformation, AI',d:'Project office, business model audit, marketing strategy, AI adoption.'},
   tahir:{n:'Tahir Irisbaev',r:'Role to be confirmed',d:'Tahir’s personal site opens in a new tab.'},
-  temur:{n:'Temur',r:'Role to be confirmed',d:'Site in progress. A personal page is coming here soon.'}}
+  temur:{n:'Temur Safarbaev',r:'Production architect',d:'Calculation, processes, deadlines and cost.'}}
 };
-/* url: Tony = own page in this build (on the domain: t-3.uz/tony). Tahir: put his site URL here. Temur: null until ready. */
+/* url: Tony = own page in this build (on the domain: t-3.uz/tony). Tahir: put his site URL here. Temur: own page in temur/; card.jpg is his drawing until there is a photo. */
 const P=[
  {id:'tony',img:'tony/img/portrait-tee.jpg',url:'tony/index.html',mode:'go'},
  {id:'tahir',img:'img/tahir.jpg',pos:'60% 28%',url:'https://takhatheviking.github.io/',mode:'ext'},
- {id:'temur',img:null,url:null,mode:'soon'}
+ {id:'temur',img:'temur/img/card.jpg',pos:'50% 30%',url:'temur/index.html',mode:'go'}
 ];
 const arrow='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 const cross='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>';
